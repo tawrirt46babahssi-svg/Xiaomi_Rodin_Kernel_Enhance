@@ -226,3 +226,5 @@ define archhelp
   echo  '                  (distribution) /sbin/installkernel or'
   echo  '                  install to $$(INSTALL_PATH) and run lilo'
 endef
+
+obj-$(CONFIG_KPM) += kpm/
