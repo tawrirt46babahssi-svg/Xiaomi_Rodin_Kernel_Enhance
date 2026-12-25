@@ -98,8 +98,18 @@ jobs:
       - name: Checkout kernel source
         uses: actions/checkout@v4
         with:
-          ref: ${{ env.KERNEL_BRANCH }}
+          ref: bsp-rodin-v-upstream
           fetch-depth: 1
+
+      - name: Enable KPM
+        run: |
+          find . -name "*defconfig" -exec sed -i '/CONFIG_KPM/d' {} +
+          find . -name "*defconfig" -exec sh -c 'echo "CONFIG_KPM=y" >> "$1"' _ {} \;
+
+        
+        
+          
+      
 
       - name: Free disk space
         run: |
