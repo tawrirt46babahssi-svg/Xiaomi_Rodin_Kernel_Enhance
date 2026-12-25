@@ -2499,6 +2499,13 @@ config ARCH_HIBERNATION_HEADER
 config ARCH_SUSPEND_POSSIBLE
 	def_bool y
 
+config KPM
+	bool "Kernel Patch Module support"
+	default n
+	help
+	  Enable support for loading Kernel Patch Modules (KPM)
+	  compatible with APatch and SukiSU.
+
 endmenu # "Power management options"
 
 menu "CPU Power Management"
